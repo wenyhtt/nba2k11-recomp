@@ -42,5 +42,7 @@ endif()
 # ReXGlue 0.16.1 registers this build's entry as xstart, but emits one
 # direct call using its address name. Keep both names on the same function.
 if (APPLE)
+  target_sources(nba2k11 PRIVATE src/perf_overlay.cpp)
+  target_link_libraries(nba2k11 PRIVATE "-framework IOKit" "-framework CoreFoundation")
   target_link_options(nba2k11 PRIVATE "LINKER:-alias,_xstart,_sub_85F58F78")
 endif ()

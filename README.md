@@ -64,6 +64,28 @@ This optional preset trims cached textures sooner. The two Renoir tests
 reported 69–95 MiB lower median system-wide VRAM use during the match.
 Other scenes may reload textures more often. Omit the flag to restore defaults.
 
+### Performance overlay
+
+```sh
+./scripts/play.sh --720p --perf
+./scripts/play.sh --720p --metal --perf
+```
+
+Add `--perf` for a read-only panel in the upper left. Omit it to keep
+monitoring off. `--keyboard` and terminal logging (`--fps`) work independently.
+
+- **Title:** FPS and average frame interval over the last second, total
+  frames, and a graph of the last 60 FPS samples (up to four per second).
+  `-- ms` means there were too few frames to measure an interval.
+- **Process:** CPU usage (100% per logical core) and resident memory (RSS).
+- **System:** GPU activity and video memory used/free across applications.
+  macOS counters refresh once per second. Missing readings show `n/a`.
+  On multi-GPU Macs the first reporting accelerator may differ from the
+  game's GPU. Shared memory may appear in both RSS and video memory.
+
+The header shows the renderer and UI dimensions. Internal render targets
+can have different sizes. The overlay adds some work; omit it for benchmarks.
+
 ### Experimental native Metal
 
 After [building Xenalloy](docs/BUILD.md#experimental-xenalloy-driver), run:

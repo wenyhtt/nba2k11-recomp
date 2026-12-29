@@ -63,6 +63,10 @@ the same launch options. Run `./scripts/play.sh --help` for a list.
 `./scripts/play.sh --720p --fps` was smoke
 tested in Release with automation off. Frame samples go to stderr.
 
+After changing the host, rebuild with `cmake --build --preset mac-amd64-release -j 4`.
+Use `./scripts/play.sh --720p --perf` for the [performance overlay](../README.md#performance-overlay).
+It uses the installed SDK's ImGui API, IOKit and CoreFoundation.
+
 To check the startup front buffer, run `./scripts/play.sh --720p
 --log.categories.gpu=debug --app.user_root="$PWD/build/sizing-user"`.
 Compare `XELOG_GPU PRESENT` with `VulkanPresenter: Created`.

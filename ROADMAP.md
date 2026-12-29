@@ -21,6 +21,8 @@
 - [x] Compare tiled draw lists and measure spectator removal in a match.
 - [x] Independently verify tip-off, possessions and the live scoreboard.
 - [ ] Measure GPU time by pass during live gameplay, including resolves and presentation.
+- [x] Add opt-in title FPS history, process and GPU counters.
+- [ ] Check overlay legibility and overhead on Vulkan and native Metal.
 - [ ] Profile remaining GPU work and verify frame pacing during gameplay.
 - [x] Confirm a match can be played (user report) and add optional FPS logging.
 - [x] Reproduce cache retries and verify fresh-profile transition into the arena.

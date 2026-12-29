@@ -161,3 +161,11 @@ Retired the 480p and 540p window presets and switched automated menu tests
 to 720p. Both retired flags exit with a usage error. Verified 1280×720
 Vulkan presentation, FPS logging and clean shutdown. Earlier match results
 retain their original output sizes. Next: benchmark both drivers at 720p.
+
+### 2026-12-29 — Opt-in performance overlay
+
+Added `--perf` through ReXGlue's UI dialog API. Built Release and checked
+launcher syntax and help. A standalone ImGui harness produced draw data for
+idle and simulated 12 FPS frames with real macOS counters and no keyboard
+or mouse capture. No game launch. Next: verify placement, controller input
+and monitoring overhead in both renderers.

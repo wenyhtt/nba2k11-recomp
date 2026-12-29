@@ -15,6 +15,10 @@
 #include <cstdlib>
 #include <cstdio>
 
+#ifdef __APPLE__
+void AddPerfOverlay(rex::ui::IUISystem&, rex::gpu::IGraphicsSystem&);
+#endif
+
 class Nba2k11App : public rex::app::TitleApp {
  public:
   Nba2k11App() : TitleApp("nba2k11", GetRecompiledModule()) {}
@@ -24,6 +28,9 @@ class Nba2k11App : public rex::app::TitleApp {
   std::jthread test;
 #endif
   std::jthread stats;
+#ifdef __APPLE__
+  bool perf_added = false;
+#endif
   void OnTitleExit(rex::kernel::TitleExitReason reason) override {
     stats = {};
 #ifdef NBA_MENU_TEST
@@ -99,6 +106,12 @@ class Nba2k11App : public rex::app::TitleApp {
     if (auto result = fs.Mount(cache); !result) return result;
     if (auto result = fs.Link("cache:", cache.path); !result) return result;
     if (std::getenv("NBA_LOG_FPS")) StartFrameLog();
+#ifdef __APPLE__
+    if (!perf_added && std::getenv("NBA_PERF")) {
+      AddPerfOverlay(GetUI(), GetGraphics());
+      perf_added = true;
+    }
+#endif
 #ifdef NBA_MENU_TEST
     RunMenuTest();
 #endif
