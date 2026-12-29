@@ -180,3 +180,10 @@ and installed ReXGlue, rebuilt the Xenalloy plugin (61 sources, 0 failed)
 and relinked Release. Standalone checks cover both pairs, exact-match
 behavior, memory-export preservation and default-off behavior. No game
 launch was performed. Next: compare normal and filtered live play.
+
+### 2026-12-30 — FSR frame generation feasibility
+
+Reviewed AMD's SDK and both local presentation paths. Documented the
+platform gap, unverified motion inputs and low source frame rate in
+[research notes](RESEARCH.md#fsr-frame-generation-on-radeon-renoir-2026-12-30).
+No game launch or renderer changes. Next: time the 720p rendering passes.

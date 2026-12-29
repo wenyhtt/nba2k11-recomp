@@ -28,3 +28,36 @@ also checks Apple7. Preserve the runtime feature checks when testing AMD.
 [ReXGlue PR 634](https://github.com/rexglue/rexglue-sdk/pull/634) was a
 separate Metal backend proposal based on [macXenos](https://github.com/bourbonicfisky/macXenos).
 It closed without merging. The SDK used here still ships the Vulkan path.
+
+## FSR frame generation on Radeon Renoir (2026-12-30)
+
+**Recommendation:** defer integration. The previous Metal match averaged
+12.08 title FPS at 854×480 presentation, or about 83 ms between real frames.
+One interpolated frame per interval would give roughly 24 displayed FPS
+before overhead. Input and simulation still depend on the real frames.
+This is an estimate, not a 720p measurement. [AMD's FSR 3 guidance](https://gpuopen.com/fidelityfx-super-resolution-3/)
+recommends at least 60 FPS before interpolation and advises avoiding inputs
+below 30 FPS.
+
+- [AMD's platform requirements](https://gpuopen.com/amd-fsr-framegeneration/)
+  list Windows 10/11 for analytical generation and Windows 11 with RX 9000
+  class hardware for the ML path. The SDK lists DX12 and Vulkan. There is
+  no documented native Metal backend or supported Renoir/macOS combination.
+- [Analytical interpolation](https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/blob/main/Kits/FidelityFX/docs/techniques/frame-interpolation.md)
+  describes one intermediate image between two real images. The API's frame
+  count field alone does not establish 3× or 4× support on this hardware.
+- [The Vulkan swapchain integration](https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/blob/main/Kits/FidelityFX/docs/techniques/frame-interpolation-swap-chain.md)
+  replaces image acquisition and presentation and handles pacing. MoltenVK
+  compatibility would need separate validation. ReXGlue's Vulkan `IssueSwap`
+  requests a color texture and calls `RefreshGuestOutput`; it does not hand
+  off the full [frame generation inputs](https://gpuopen.com/manuals/fsr_sdk/techniques/frame-interpolation-api/).
+- Xenalloy's temporal path in `metal_scene_upscale.cc`
+  gates temporal tracking on scene metadata and enlarged presentation.
+  `metal_scene_upscaler.mm` builds depth and motion textures for MetalFX.
+  No matching NBA 2K11 scene profile was found locally. Correct full-frame
+  depth across the two tiles, motion of players and ball, camera parameters
+  and separation of the score overlay remain unverified.
+
+First measure CPU and GPU time per pass at 720p, including tile resolves.
+Revisit interpolation after improving real frame pacing. Test score changes,
+fast passes and camera cuts, and count real and generated frames separately.
