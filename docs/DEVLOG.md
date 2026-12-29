@@ -99,3 +99,30 @@ samples and separate GPU timing from CPU submission time.
 After committing the performance baseline, verified that both 480p and
 720p windows receive a 720p guest front buffer during startup. Next:
 check scene render targets during the arena sequence before changing scaling.
+
+### 2026-12-29 — Arena draw workload
+
+Measured a dominant 720p viewport with 2× MSAA. Quarter-area clipping
+saved about 14 ms of a 125 ms frame in adjacent late blocks but broke
+the picture. Removed both probes. MoltenVK prefill and default each gave
+7.94 FPS late in the sequence. All four tests exited cleanly with zero
+cache failures. Restored Release with automation off. Next: time encoding
+and GPU execution separately before changing the draw path.
+
+### 2026-12-29 — Submission timing
+
+MoltenVK performance tracking crashed twice. Used temporary CPU timers
+and Vulkan timestamps instead. Async submission moved work off the calling
+thread but failed to improve uninstrumented FPS. Discrete bindings showed
+no clear gain. Removed probes, restored the installed driver and rebuilt
+Release with automation off. Next: group draw costs by pass and tile.
+
+### 2026-12-29 — Tip-off and live play
+
+Confirmed separate left/right tile passes. Extended the isolated test
+through tip-off and live play; extra Start presses were unnecessary.
+Measured 11.34 FPS in the match window. Hiding spectators gave 11.62 FPS
+and visibly empty stands. Discarded that change, restored the installed
+Vulkan driver byte-for-byte and rebuilt with automation off. Next: measure
+live pass costs, especially resolves and presentation. Live input response
+and a complete match still need independent verification.

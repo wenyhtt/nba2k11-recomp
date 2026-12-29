@@ -92,6 +92,21 @@ was exercised and failed opens did not recur. It does not assert visual
 progress. Set `NBA_TEST_BASELINE=1` for a comparison with the hook disabled.
 Use `NBA_TEST_SAMPLES=11` for a roughly 200-second run. Restore OFF afterward.
 
+For the longer arena comparison with automation enabled:
+
+```sh
+MVK_CONFIG_PREFILL_METAL_COMMAND_BUFFERS=1 NBA_TEST_SAMPLES=6 python3 -B scripts/profile-mac.py
+MVK_CONFIG_SYNCHRONOUS_QUEUE_SUBMITS=0 NBA_TEST_SAMPLES=6 python3 -B scripts/profile-mac.py
+MVK_CONFIG_USE_METAL_ARGUMENT_BUFFERS=0 NBA_TEST_SAMPLES=7 python3 -B scripts/profile-mac.py
+NBA_TEST_SAMPLES=6 python3 -B scripts/profile-mac.py
+```
+
+For the fresh-profile match, use `NBA_TEST_SAMPLES=19 python3 -B scripts/profile-mac.py`
+with automation enabled. Allow about six minutes. Compare `Frame sample:`
+counter deltas between 240 and 300 seconds. The test sends no gameplay
+inputs after its initial 12 keypresses. Temporary visual and draw probes
+are absent from the standard build. Rebuild with automation off afterward.
+
 With automation enabled, run `NBA_TEST_SAMPLES=4 python3 -B scripts/profile-mac.py`
 for `memory.csv` (first IOAccelerator, system counters) and `Frame sample:`
 lines in `run.log`. Prefix with `REX_MAC_SHARED_BUFFER=0` for the original

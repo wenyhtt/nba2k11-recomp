@@ -72,4 +72,30 @@ Follow-up: `--gpu.vulkan.render_target_path=fsi` stalled at three title
 frames and required forced shutdown. Keep the default framebuffer path.
 Disabling occlusion queries yielded 12.71 FPS versus 12.52 with defaults
 in a subsequent 50–72 s control. A single pair cannot establish a benefit.
+
+With the unmodified draw area, `MVK_CONFIG_PREFILL_METAL_COMMAND_BUFFERS=1`
+versus default yielded 10.19 vs 10.14 title FPS at 50–72 s and 7.94 vs
+7.94 at 90–112 s. One fresh-profile run per setting; kept the default.
+See [arena measurements](RECOMPILATION.md#arena-sequence-at-480p-2026-12-29).
+
+### Submission and resource binding tests
+
+`MVK_CONFIG_PERFORMANCE_TRACKING=1` with periodic reports coincided with
+two access violations at the same address, during device destruction and
+GPU submission respectively. Cause unresolved. Avoid that profiler here.
+
+With temporary timing probes removed, 90–112 s title FPS was 7.81 default,
+7.77 async and 8.14 with discrete resource indexes on a repeat launch.
+The first discrete run had a long startup delay. The repeat reached a
+different frame range (3005–3172 vs 2958–3125 default), so the difference
+does not establish a gain. Keep default bindings and submission settings.
+
+### Live match comparison
+
+At 480p, 661 title frames in 58.314 s with full stands (11.34 FPS)
+versus 688 in 59.231 s with a spectator shader pair omitted (11.62 FPS).
+Both used the first and last samples in the 240–300 s window, including
+gameplay and camera cuts. One run per mode, with different plays and
+periodic frame readbacks. The difference does not justify missing spectators.
+Removed all omission logic, capture code and draw logging.
 - Standalone synthetic test: direct Clang invocation needed `-fexperimental-library` for `std::jthread` and `-DREX_PHYSICAL_OFFSET_IN_CODE=0` to match this SDK build. Prefer the SDK's CMake targets for the game.

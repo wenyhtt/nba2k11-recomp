@@ -13,6 +13,11 @@
 - [x] Add windowed resolution presets and verify smaller presentation sizes.
 - [x] Verify 1× drawable scaling, Retina opt-in and automated menu input.
 - [x] Measure intro frame rate and reduce Renoir VRAM eviction stalls.
+- [x] Measure main viewport, scissor and multisampling in the arena sequence.
+- [x] Measure CPU submission and Vulkan timestamp spans during the arena sequence.
+- [x] Compare tiled draw lists and measure spectator removal in a match.
+- [x] Independently verify tip-off, possessions and the live scoreboard.
+- [ ] Measure GPU time by pass during live gameplay, including resolves and presentation.
 - [ ] Profile remaining GPU work and verify frame pacing during gameplay.
 - [x] Confirm a match can be played (user report) and add optional FPS logging.
 - [x] Reproduce cache retries and verify fresh-profile transition into the arena.

@@ -49,3 +49,51 @@ for the swap packet, source, unscaled source and active guest output on
 all 353 `--480p` and 414 `--720p` logged presents. Vulkan swapchains were
 854×480 and 1280×720 respectively. This identifies the startup front buffer;
 individual scene render targets and live match dimensions remain unknown.
+
+## Arena sequence at 480p (2026-12-29)
+
+Sampled every 64th Vulkan dynamic-state update in the automated fresh-profile
+sequence. At 90–105 s, 20,727 samples used a 1280×720 viewport, 640×720
+scissor, 640-pixel surface pitch and 2× MSAA. Smaller passes included
+640×360 and 256×256. The 640-wide clipping region is consistent with tiled
+rendering. Swap packets still reported 1280×720. ReXGlue accepts integer
+draw scales starting at 1.
+
+A second diagnostic alternated 30 matching frames at full area with 30
+clipped to 320×360. Comparing blocks 18–20, excluding each block's first
+five frames, mean swap intervals were 124.6, 111.2 and 126.2 ms respectively.
+These blocks averaged 11,334–11,443 matching state updates per frame.
+Clipping produces incomplete images and leaves vertex work, submissions,
+target allocation and resolves in place. Actual downscaling may behave
+differently. Both probes were removed.
+
+## Submission timing (2026-12-29)
+
+A temporary Release probe counted Vulkan draws and measured wall time in
+deferred replay, queue submission and blocking fence waits. Vulkan top/bottom
+timestamps were read after submission fences completed. Averages by swap
+between the 90 and 112 second frame samples:
+
+| Mode | Swaps | Draws/swap | Replay ms | Submit ms | Fence wait ms | GPU timestamp span ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Default | 170 | 11,685 | 5.55 | 32.25 | 0.00 | 123.74 |
+| Async | 176 | 11,415 | 5.58 | 0.05 | 6.09 | 120.56 |
+
+About three submissions per swap. Timestamp spans sum completed submissions
+and may include stalls and overlap, with results arriving on later swaps.
+Do not add them to CPU times or interpret them as shader-only time.
+The probe was removed before the comparison in DEBUGGING.md.
+
+## Tile and spectator draws (2026-12-29)
+
+Grouped draws by intervening copies, viewport offsets, scissor size and
+shader pair. In one 11,791-draw introduction frame the two main groups
+each had 5,602 draws. Both clipped to 640×720, with X offsets 0 and −640.
+The second pass covers the other half of the screen. A single shader pair
+accounted for 9,528 draws; omitting it visibly emptied lower seating.
+
+A longer baseline captured center-court tip-off, changes of possession,
+a free throw and scoreboard updates. Sampled swaps 4400, 4800, 5200 and
+5600 had 2,279, 1,994, 2,166 and 2,318 draws. A different spectator shader
+pair accounted for 514–748 draws per sample. The introduction's peak
+draw count is a poor proxy for match performance.
