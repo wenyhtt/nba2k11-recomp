@@ -5,6 +5,7 @@ export REX_MAC_RETINA=0
 # Keep the 512 MiB guest buffer out of scarce private GPU memory on Renoir.
 export REX_MAC_SHARED_BUFFER="${REX_MAC_SHARED_BUFFER:-1}"
 size=
+low_vram=false
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --low) size=960x540 ;;
@@ -12,10 +13,16 @@ while [ "$#" -gt 0 ]; do
     --720p) size=1280x720 ;;
     --retina) export REX_MAC_RETINA=1 ;;
     --fps) export NBA_LOG_FPS=1 ;;
+    --low-vram) low_vram=true ;;
     *) break ;;
   esac
   shift
 done
+if [ "$low_vram" = true ]; then
+  set -- --gpu.xenos.texture_cache_memory_limit_soft=96 \
+    --gpu.xenos.texture_cache_memory_limit_hard=192 \
+    --gpu.xenos.texture_cache_memory_limit_soft_lifetime=2 "$@"
+fi
 if [ -n "$size" ]; then
   # Windowed mode avoids the full desktop swapchain on Retina displays.
   set -- --ui.fullscreen=false --ui.resolution="$size" \

@@ -98,4 +98,24 @@ Both used the first and last samples in the 240–300 s window, including
 gameplay and camera cuts. One run per mode, with different plays and
 periodic frame readbacks. The difference does not justify missing spectators.
 Removed all omission logic, capture code and draw logging.
+
+### Texture budget on Renoir
+
+At 1× draw scale, `--low-vram` sets the soft/hard cache limits to 96/192
+MiB and the soft lifetime to 2 s (defaults 384/768 MiB and 30 s). ReXGlue
+retains textures still used by outstanding submissions. These limits apply
+only to the texture cache. The 512 MiB shared guest buffer is unchanged.
+
+| 480p run | Median video memory in use, 240–300 s | Median free | Title FPS | Nonzero eviction wait samples, whole run |
+| --- | ---: | ---: | ---: | ---: |
+| Default | 1010.4 MiB | 11.4 MiB | 10.51 | 7 |
+| Smaller cache | 915.6 MiB | 8.8 MiB | 11.53 | 0 |
+| Smaller cache repeat | 941.2 MiB | 15.1 MiB | 11.30 | 0 |
+
+The driver reports free and in-use memory independently. Free memory stayed
+low. Different plays and background allocations limit FPS comparisons.
+All three tests exited cleanly without failed cache opens. A separate 16 MiB
+VMA block experiment showed no clear additional benefit and logged eight
+failed opens for one cache file. Cause unknown; reverted the allocator
+experiment and reran the cache-only preset successfully.
 - Standalone synthetic test: direct Clang invocation needed `-fexperimental-library` for `std::jthread` and `-DREX_PHYSICAL_OFFSET_IN_CODE=0` to match this SDK build. Prefer the SDK's CMake targets for the game.

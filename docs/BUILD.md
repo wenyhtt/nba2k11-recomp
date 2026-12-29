@@ -107,6 +107,16 @@ counter deltas between 240 and 300 seconds. The test sends no gameplay
 inputs after its initial 12 keypresses. Temporary visual and draw probes
 are absent from the standard build. Rebuild with automation off afterward.
 
+For a paired memory test with automation enabled:
+
+```sh
+NBA_TEST_SAMPLES=18 python3 -B scripts/profile-mac.py
+NBA_TEST_SAMPLES=18 python3 -B scripts/profile-mac.py --low-vram
+```
+
+The profiler summarizes the 240–300 s window after a successful long run.
+Memory counters cover the first IOAccelerator, including other apps.
+
 With automation enabled, run `NBA_TEST_SAMPLES=4 python3 -B scripts/profile-mac.py`
 for `memory.csv` (first IOAccelerator, system counters) and `Frame sample:`
 lines in `run.log`. Prefix with `REX_MAC_SHARED_BUFFER=0` for the original

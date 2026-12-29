@@ -126,3 +126,11 @@ and visibly empty stands. Discarded that change, restored the installed
 Vulkan driver byte-for-byte and rebuilt with automation off. Next: measure
 live pass costs, especially resolves and presentation. Live input response
 and a complete match still need independent verification.
+
+### 2026-12-29 — Texture memory
+
+Added an opt-in texture budget and long-run memory summary. Median video
+memory use fell by 69–95 MiB across two comparisons with one control.
+Free VRAM remained low. Reverted a separate allocator experiment after an
+inconclusive result and file errors. Rebuilt with automation off. Next:
+test Xenalloy against the installed SDK, CPU and Metal device.

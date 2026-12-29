@@ -2,6 +2,7 @@
 import csv
 from pathlib import Path
 import re
+from statistics import median
 import subprocess
 import sys
 import time
@@ -33,4 +34,17 @@ with (run / "memory.csv").open("w") as out:
         except subprocess.TimeoutExpired:
             pass
 print(test.stdout.read().strip())
+if test.returncode == 0:
+    with (run / "memory.csv").open() as source:
+        window = [r for r in csv.DictReader(source) if 240 <= float(r["seconds"]) <= 300]
+    frames = [(int(ms), int(count)) for ms, count in re.findall(
+        r"Frame sample: (\d+) ms (\d+) frames", (run / "run.log").read_text(errors="replace"))
+        if 240000 <= int(ms) <= 300000]
+    if len(frames) >= 2 and frames[-1][0] - frames[0][0] >= 57000 and window:
+        fps = 1000 * (frames[-1][1] - frames[0][1]) / (frames[-1][0] - frames[0][0])
+        print(f"240–300 s: {fps:.2f} title FPS; system-wide medians:")
+        for key in ("inUseVidMemoryBytes", "vramFreeBytes", "gartUsedBytes"):
+            values = [int(r[key]) for r in window if r[key]]
+            if values:
+                print(f"  {key}: {median(values) / 2**20:.1f} MiB")
 sys.exit(test.returncode)

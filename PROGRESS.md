@@ -18,6 +18,7 @@
 | Automated arena sequence | 7.94 title FPS at 90–112 s; main viewport 1280×720 at 480p output |
 | Submission timing | ~11,685 draws/swap; async submission reduced CPU submit time without a repeatable FPS gain |
 | Audio output, saves, full match completion | Unverified |
+| Low VRAM preset | Two tests showed 69–95 MiB lower median system-wide video memory in use; see [measurements](docs/DEBUGGING.md#texture-budget-on-renoir) |
 
 The six data files in `private/` matched the ISO byte-for-byte on a second
 pass. Next: profile live gameplay and verify live controls. A separate existing-profile

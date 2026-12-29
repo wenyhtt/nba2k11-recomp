@@ -13,6 +13,7 @@
 - [x] Add windowed resolution presets and verify smaller presentation sizes.
 - [x] Verify 1× drawable scaling, Retina opt-in and automated menu input.
 - [x] Measure intro frame rate and reduce Renoir VRAM eviction stalls.
+- [x] Test a smaller texture cache during the match and expose `--low-vram`.
 - [x] Measure main viewport, scissor and multisampling in the arena sequence.
 - [x] Measure CPU submission and Vulkan timestamp spans during the arena sequence.
 - [x] Compare tiled draw lists and measure spectator removal in a match.

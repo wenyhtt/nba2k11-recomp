@@ -55,6 +55,11 @@ Add `--fps` to print title frame counts and FPS to the terminal once per
 second. For a physical controller, use
 `./scripts/play-keyboard.sh --480p --fps --hid.mnk_mode=false`.
 
+On memory-constrained GPUs, try `./scripts/play-keyboard.sh --480p --low-vram`.
+This optional preset trims cached textures sooner. The two Renoir tests
+reported 69–95 MiB lower median system-wide VRAM use during the match.
+Other scenes may reload textures more often. Omit the flag to restore defaults.
+
 Technical notes: [architecture](docs/ARCHITECTURE.md), [recompilation](docs/RECOMPILATION.md),
 [research](docs/RESEARCH.md), [SDK patches](docs/PATCHES.md),
 [debugging](docs/DEBUGGING.md) and [development log](docs/DEVLOG.md).
