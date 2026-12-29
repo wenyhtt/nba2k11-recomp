@@ -32,3 +32,20 @@ zero unless `--retina` is passed. No global display settings are changed.
 prefer host-visible, coherent memory for the non-sparse guest buffer.
 If no compatible coherent type exists, the device-local selection remains.
 The keyboard launcher opts in by default. Other Vulkan allocations are unchanged.
+
+## Xenalloy x86_64 compatibility
+
+`scripts/build-xenalloy.py` adapts a pinned third-party checkout under
+`tools/Xenalloy/work/`. It leaves the upstream renderer inputs, ReXGlue
+SDK and generated game code alone. It selects x86_64, updates the driver
+module declaration for ReXGlue 0.16.1, sets CMake CMP0057 for the shader
+cache script, and applies the following changes for the tested Radeon:
+
+- Use a combined Depth32Float_Stencil8 attachment and X32_Stencil8 view.
+- Expand 565, 5551, 556 and 4444 textures into RGBA8 on upload and adjust
+  texture layout and swizzles. Other packed formats remain unverified.
+- Swap red and blue in the gamma kernels instead of relying on a view
+  swizzle. This is specific to this title and tested GPU.
+
+Do not reuse these choices for other titles or upstream architectures
+without testing. No upstream submission is required.

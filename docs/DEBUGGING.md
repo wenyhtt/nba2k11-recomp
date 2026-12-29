@@ -118,4 +118,28 @@ All three tests exited cleanly without failed cache opens. A separate 16 MiB
 VMA block experiment showed no clear additional benefit and logged eight
 failed opens for one cache file. Cause unknown; reverted the allocator
 experiment and reran the cache-only preset successfully.
+
+### Xenalloy build checks
+
+Xcode's Python 3.9 failed in `patch_asm_table.py`. Pass Python 3.11+
+explicitly to CMake. Apple Clang 16 needs `-fexperimental-library` for
+ReXGlue's `std::stop_token`. The pinned Metal driver used the removed
+`REX_MODULE_SERVES` macro. The x86_64 wrapper creates a working copy
+using `rex::Module`, `REX_MODULE_NAME`, `REX_SERVES` and `REX_NEEDS` as
+in the SDK's Vulkan provider. Both the adapted driver and ImGui overlay
+passed Apple Clang syntax checks. An isolated launch without the plugin
+confirmed the loader requests `rexgpu-xenos-xenalloy` beside the executable.
+
+The shader cache CMake script needed CMP0057 set to NEW for `IN_LIST`.
+The first native launch aborted on mismatched depth/stencil formats. A
+combined attachment fixed it. The next 3D transition aborted on pixel
+format 40 (B5G6R5Unorm). Expanding packed textures in the load shaders
+allowed the transition. Captures still showed blue skin and court markings
+until the gamma shaders swapped red and blue. See [patches](PATCHES.md).
+
+One early shutdown exceeded eight seconds. Some intermediate runs logged
+an indirect ring-buffer failure near termination. The final match test
+exited 0, with three stale physical page protections recovered at shutdown.
+The Metal strip merge optimization rejected the title's side-by-side tiles.
+Cold pipeline compilation stalls and full-match stability need more testing.
 - Standalone synthetic test: direct Clang invocation needed `-fexperimental-library` for `std::jthread` and `-DREX_PHYSICAL_OFFSET_IN_CODE=0` to match this SDK build. Prefer the SDK's CMake targets for the game.

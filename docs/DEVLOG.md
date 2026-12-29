@@ -134,3 +134,15 @@ memory use fell by 69–95 MiB across two comparisons with one control.
 Free VRAM remained low. Reverted a separate allocator experiment after an
 inconclusive result and file errors. Rebuilt with automation off. Next:
 test Xenalloy against the installed SDK, CPU and Metal device.
+
+### 2026-12-29 — Native Metal
+
+Built the pinned Xenalloy driver for x86_64 against ReXGlue 0.16.1.
+Resolved CMake, driver API, depth/stencil, packed texture and channel-order
+issues. Verified correct court colors and active scoreboard from guest
+frames. At 480p with a warm shader cache, the 240–300 s interval averaged
+12.08 title FPS and 965.9 MiB median system-wide video memory in use.
+The test sent 12 inputs, logged zero failed cache opens and exited 0.
+Removed temporary capture code, rebuilt with automation off, smoke-tested
+both launch paths and verified the stock Vulkan library. Metal remains
+opt-in. Next: isolate remaining GPU passes and check shutdown warnings.

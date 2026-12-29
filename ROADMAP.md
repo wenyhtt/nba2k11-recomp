@@ -14,6 +14,8 @@
 - [x] Verify 1× drawable scaling, Retina opt-in and automated menu input.
 - [x] Measure intro frame rate and reduce Renoir VRAM eviction stalls.
 - [x] Test a smaller texture cache during the match and expose `--low-vram`.
+- [x] Build Xenalloy for x86_64 and verify native Metal live play on Renoir.
+- [ ] Compare repeated matched plays, cold shader stalls and full-match stability on both drivers.
 - [x] Measure main viewport, scissor and multisampling in the arena sequence.
 - [x] Measure CPU submission and Vulkan timestamp spans during the arena sequence.
 - [x] Compare tiled draw lists and measure spectator removal in a match.

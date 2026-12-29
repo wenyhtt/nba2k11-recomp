@@ -60,6 +60,20 @@ This optional preset trims cached textures sooner. The two Renoir tests
 reported 69–95 MiB lower median system-wide VRAM use during the match.
 Other scenes may reload textures more often. Omit the flag to restore defaults.
 
+### Experimental native Metal
+
+After [building Xenalloy](docs/BUILD.md#experimental-xenalloy-driver), run:
+
+```sh
+./scripts/play-keyboard.sh --480p --metal --fps
+```
+
+Add `--hid.mnk_mode=false` for a physical controller. Omit `--metal` to
+use Vulkan via MoltenVK. `--low-vram` only applies to the Vulkan path.
+On Radeon Renoir, a warm-cache Metal run reached live play at 12.08 title
+FPS in the 240–300 s window. Expect first-use shader stalls. Full-match
+stability and other GPUs are unverified.
+
 Technical notes: [architecture](docs/ARCHITECTURE.md), [recompilation](docs/RECOMPILATION.md),
 [research](docs/RESEARCH.md), [SDK patches](docs/PATCHES.md),
 [debugging](docs/DEBUGGING.md) and [development log](docs/DEVLOG.md).

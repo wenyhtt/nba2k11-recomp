@@ -6,6 +6,7 @@ export REX_MAC_RETINA=0
 export REX_MAC_SHARED_BUFFER="${REX_MAC_SHARED_BUFFER:-1}"
 size=
 low_vram=false
+metal=false
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --low) size=960x540 ;;
@@ -14,10 +15,23 @@ while [ "$#" -gt 0 ]; do
     --retina) export REX_MAC_RETINA=1 ;;
     --fps) export NBA_LOG_FPS=1 ;;
     --low-vram) low_vram=true ;;
+    --metal) metal=true ;;
     *) break ;;
   esac
   shift
 done
+if [ "$metal" = true ]; then
+  if [ ! -f ./out/build/mac-amd64/Release/librexgpu-xenos-xenalloy.dylib ]; then
+    echo "Missing Xenalloy driver. See docs/BUILD.md for the experimental Metal build." >&2
+    exit 1
+  fi
+  if [ "$low_vram" = true ]; then
+    echo "--low-vram controls the ReXGlue texture cache and cannot be combined with --metal." >&2
+    exit 2
+  fi
+  export REX_METAL_CACHE="${REX_METAL_CACHE:-$PWD/build/xenalloy-cache}"
+  set -- --gpu.driver=xenalloy "$@"
+fi
 if [ "$low_vram" = true ]; then
   set -- --gpu.xenos.texture_cache_memory_limit_soft=96 \
     --gpu.xenos.texture_cache_memory_limit_hard=192 \

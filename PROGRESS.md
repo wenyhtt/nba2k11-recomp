@@ -19,6 +19,7 @@
 | Submission timing | ~11,685 draws/swap; async submission reduced CPU submit time without a repeatable FPS gain |
 | Audio output, saves, full match completion | Unverified |
 | Low VRAM preset | Two tests showed 69–95 MiB lower median system-wide video memory in use; see [measurements](docs/DEBUGGING.md#texture-budget-on-renoir) |
+| Native Metal | Xenalloy x86_64 linked against ReXGlue 0.16.1; live play verified at 854×480, 12.08 title FPS with warm cache at 240–300 s |
 
 The six data files in `private/` matched the ISO byte-for-byte on a second
 pass. Next: profile live gameplay and verify live controls. A separate existing-profile

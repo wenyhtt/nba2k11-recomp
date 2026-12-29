@@ -117,6 +117,44 @@ NBA_TEST_SAMPLES=18 python3 -B scripts/profile-mac.py --low-vram
 The profiler summarizes the 240–300 s window after a successful long run.
 Memory counters cover the first IOAccelerator, including other apps.
 
+## Standalone Metal device probe
+
+From the project root with Xcode installed:
+
+```sh
+mkdir -p build
+xcrun clang -arch x86_64 -fobjc-arc -Wall -Wextra -Werror -framework Foundation -framework Metal scripts/metal-probe.m -o build/metal-probe
+./build/metal-probe
+```
+
+This runs a small compute kernel with a 512 MiB shared buffer. It does
+not load ReXGlue or change the game's selected driver.
+
+## Experimental Xenalloy driver
+
+Build the normal Release game first. Tested with macOS 15.8.3, Xcode 16.4,
+CMake 3.31.12, Ninja and Python 3.13. Use a path without spaces. For a
+fresh checkout, run from the project root:
+
+```sh
+git clone https://github.com/ibuhs/Xenalloy.git tools/Xenalloy
+git -C tools/Xenalloy checkout --detach 5dfa6fb365a590d85f87d81871d76148689ab1b5
+sh tools/Xenalloy/fetch.sh
+python3.13 -B scripts/build-xenalloy.py --install
+./scripts/play-keyboard.sh --480p --metal --fps
+```
+
+`fetch.sh` downloads pinned XeniOS, its submodules, game patch metadata and
+Slang. It force-checks out its work tree; use a dedicated disposable checkout.
+For rebuilds run only the Python command. Without `--install`, the x86_64
+plugin stays in `tools/Xenalloy/out/mac-x64/`. Installation copies it beside
+the Release executable. The launcher uses `build/xenalloy-cache` unless
+`REX_METAL_CACHE` is set. Keep the cache and all binaries local.
+
+With automation enabled, `NBA_TEST_SAMPLES=18 python3 -B scripts/profile-mac.py --metal`
+exercises a fresh profile. Rebuild with automation disabled afterward.
+The visual verification used a temporary guest-picture probe, since removed.
+
 With automation enabled, run `NBA_TEST_SAMPLES=4 python3 -B scripts/profile-mac.py`
 for `memory.csv` (first IOAccelerator, system counters) and `Frame sample:`
 lines in `run.log`. Prefix with `REX_MAC_SHARED_BUFFER=0` for the original
