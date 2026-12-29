@@ -1,0 +1,36 @@
+diff --git a/src/gpu/xenos/vulkan/shared_memory.cpp b/src/gpu/xenos/vulkan/shared_memory.cpp
+index b3572ed..79ef704 100644
+--- a/src/gpu/xenos/vulkan/shared_memory.cpp
++++ b/src/gpu/xenos/vulkan/shared_memory.cpp
+@@ -10,6 +10,7 @@
+  */
+ 
+ #include <algorithm>
++#include <cstdlib>
+ #include <cstring>
+ #include <utility>
+ #include <vector>
+@@ -107,9 +108,20 @@ bool VulkanSharedMemory::Initialize() {
+     }
+     VkMemoryRequirements buffer_memory_requirements;
+     dfn.vkGetBufferMemoryRequirements(device, buffer_, &buffer_memory_requirements);
+-    if (!rex::bit_scan_forward(buffer_memory_requirements.memoryTypeBits &
+-                                   vulkan_device->GetMemoryTypes().device_local,
+-                               &buffer_memory_type_)) {
++    const auto& types = vulkan_device->GetMemoryTypes();
++    auto candidates = buffer_memory_requirements.memoryTypeBits & types.device_local;
++#if REX_PLATFORM_MAC
++    const char* shared = std::getenv("REX_MAC_SHARED_BUFFER");
++    if (shared && std::strcmp(shared, "1") == 0) {
++      const auto coherent = buffer_memory_requirements.memoryTypeBits & types.host_visible &
++                            types.host_coherent;
++      if (coherent) {
++        candidates = coherent;
++        REXGPU_INFO("Shared memory: requesting host-coherent Vulkan buffer");
++      }
++    }
++#endif
++    if (!rex::bit_scan_forward(candidates, &buffer_memory_type_)) {
+       REXGPU_ERROR(
+           "Shared memory: Failed to get a device-local Vulkan memory type for "
+           "the buffer");

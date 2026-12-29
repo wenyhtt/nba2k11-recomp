@@ -11,6 +11,8 @@ git clone https://github.com/rexglue/rexglue-sdk.git tools/rexglue-sdk
 git -C tools/rexglue-sdk checkout 62ca06cdb403dcd7c3b87407d8295d6ec90d5e60
 git -C tools/rexglue-sdk submodule update --init --recursive
 git -C tools/rexglue-sdk apply ../../patches/rexglue-appleclang.patch
+git -C tools/rexglue-sdk apply ../../patches/rexglue-mac-retina.patch
+git -C tools/rexglue-sdk apply ../../patches/rexglue-mac-shared-buffer.patch
 ```
 
 Configure from `tools/rexglue-sdk`:
@@ -58,9 +60,14 @@ For the [keyboard layout](../README.md#keyboard-quick-test), run
 `./scripts/play-keyboard.sh`. It passes ReXGlue HID options at launch;
 no rebuild is required.
 
-`./scripts/play-keyboard.sh --low` and `./scripts/play-keyboard.sh --480p`
-were launch-tested. Look for `VulkanPresenter: Created` in the newest
-Release log to check the actual presentation dimensions.
+`./scripts/play-keyboard.sh --480p --fps --hid.mnk_mode=false` was smoke
+tested in Release with automation off. Frame samples go to stderr.
+
+The [keyboard presets](../README.md#scaled-resolution) request 1× output.
+For a direct controller launch, prefix the launch command with
+`REX_MAC_RETINA=0` to do the same. Look for `VulkanPresenter: Created`
+in the newest Release log to check the actual presentation dimensions.
+Existing SDK checkouts need the new patch, SDK install and app relink.
 
 ## Automated menu test (macOS, installed SDK)
 
@@ -80,3 +87,8 @@ then requests shutdown after about 100 seconds. It checks the cache path
 was exercised and failed opens did not recur. It does not assert visual
 progress. Set `NBA_TEST_BASELINE=1` for a comparison with the hook disabled.
 Use `NBA_TEST_SAMPLES=11` for a roughly 200-second run. Restore OFF afterward.
+
+With automation enabled, run `NBA_TEST_SAMPLES=4 python3 -B scripts/profile-mac.py`
+for `memory.csv` (first IOAccelerator, system counters) and `Frame sample:`
+lines in `run.log`. Prefix with `REX_MAC_SHARED_BUFFER=0` for the original
+allocation. Run one test at a time and restore OFF as above.

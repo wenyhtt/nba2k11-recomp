@@ -11,6 +11,10 @@
 - [x] Add opt-in keyboard controls and verify controller detection at launch.
 - [x] Confirm visible main menu and keyboard response (user test).
 - [x] Add windowed resolution presets and verify smaller presentation sizes.
+- [x] Verify 1× drawable scaling, Retina opt-in and automated menu input.
+- [x] Measure intro frame rate and reduce Renoir VRAM eviction stalls.
+- [ ] Profile remaining GPU work and verify frame pacing during gameplay.
+- [x] Confirm a match can be played (user report) and add optional FPS logging.
 - [x] Reproduce cache retries and verify fresh-profile transition into the arena.
 - [ ] Verify an existing profile's menu path and live gameplay at tip-off.
 - [ ] Test audio, timing and a full offline Quick Game.

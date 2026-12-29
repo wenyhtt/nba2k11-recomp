@@ -1,7 +1,8 @@
 # NBA 2K11 — Xbox 360 to macOS x86_64
 
 Experimental static recompilation using ReXGlue 0.16.1. The project targets
-Intel-compatible macOS with x86-64-v3 CPU features. No playable build has been verified.
+Intel-compatible macOS with x86-64-v3 CPU features. A user reached a match
+but reported severe slowdown (roughly 10 FPS).
 
 Start with [build instructions](docs/BUILD.md), [current results](PROGRESS.md)
 and the [roadmap](ROADMAP.md). Supply your own matching game files locally.
@@ -31,18 +32,28 @@ Use the regular [launch command](docs/BUILD.md) for controller testing.
 
 Keys give digital input. Mouse movement is disabled for this layout.
 
-### Smaller windows
+### Scaled resolution
 
-Put the preset first, before any SDK flags. Omit it for normal launch.
+The keyboard launcher defaults to one drawable pixel per window point.
+macOS scales the result to the display. Add `--retina` for sharper output.
+Put launcher options before SDK flags.
 
-| Command | Requested mode | Output on this 2× display |
-| --- | --- | --- |
-| `./scripts/play-keyboard.sh --low` | 960×540 | 1920×1080 |
-| `./scripts/play-keyboard.sh --480p` | 854×480 | 1708×960 |
-| `./scripts/play-keyboard.sh --720p` | 1280×720 | Untested |
+| Command | Verified Vulkan output |
+| --- | --- |
+| `./scripts/play-keyboard.sh --480p` | 854×480 |
+| `./scripts/play-keyboard.sh --low` | 960×540 |
+| `./scripts/play-keyboard.sh --720p` | 1280×720 |
+| `./scripts/play-keyboard.sh --480p --retina` | 1708×960 on a 2× display |
 
 These presets use windowed mode and 1× draw scaling. The game may use
 fixed internal render targets. Compare speed at the same point in gameplay.
+
+The launcher also requests shared storage for ReXGlue's 512 MiB Vulkan
+buffer. On Radeon Renoir this reduced eviction stalls during the intro.
+Compare with `REX_MAC_SHARED_BUFFER=0 ./scripts/play-keyboard.sh --480p`.
+Add `--fps` to print title frame counts and FPS to the terminal once per
+second. For a physical controller, use
+`./scripts/play-keyboard.sh --480p --fps --hid.mnk_mode=false`.
 
 Technical notes: [architecture](docs/ARCHITECTURE.md), [recompilation](docs/RECOMPILATION.md),
 [research](docs/RESEARCH.md), [SDK patches](docs/PATCHES.md),

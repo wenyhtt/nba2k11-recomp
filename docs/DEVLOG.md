@@ -65,6 +65,31 @@ failed cache opens. Restored the stock Vulkan library and repeated the log
 test (12 inputs, zero failed cache opens, clean shutdown). Rebuilt Release
 with automation disabled. Next: verify tip-off and existing-profile play.
 
+Added a macOS SDL density switch and made 1× the keyboard launcher default.
+Verified `--480p`, `--low` and `--720p` at their requested Vulkan output
+dimensions. `--480p --retina` restored 1708×960. The 1× 480p automated run
+sent 12 inputs, reached cache cleanup, reported zero failed cache opens and
+exited cleanly. Rebuilt with automation off and compared the deployed SDL UI
+library with the installed copy. Next: measure frame times at the same scene;
+the smaller presentation surface alone does not establish an FPS gain.
+
 Prepared the public source repository on `main` with scoped Conventional
 Commits. Kept SDK checkouts, game inputs, generated translations, local
 test captures and binaries outside the initial commit.
+
+### 2026-12-29 — Renoir memory pressure
+
+Added test-only frame counters and macOS memory sampling. Reproduced
+2.41 FPS during the intro and measured 11.63 and 11.70 FPS with the
+512 MiB shared buffer. All four tests sent 12 inputs and exited cleanly
+without cache failures. Installed the SDK patch, rebuilt with automation
+off, compared deployed and installed Vulkan libraries and smoke-tested
+both allocation modes. Next: investigate remaining stalls at matched scenes.
+
+### 2026-12-29 — First user-confirmed match
+
+User reported roughly 10 FPS in a match. The latest launch used 854×480
+and a host-coherent buffer. Interlock stalled; disabling occlusion queries
+showed little difference. Kept renderer defaults. Verified `--fps` in
+Release with automation off. Next: capture repeatable live play with frame
+samples and separate GPU timing from CPU submission time.

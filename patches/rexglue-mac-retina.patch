@@ -1,0 +1,17 @@
+diff --git a/src/ui/sdl3/sdl3_ui_driver.cpp b/src/ui/sdl3/sdl3_ui_driver.cpp
+index 0175ee8..ebdbfdb 100644
+--- a/src/ui/sdl3/sdl3_ui_driver.cpp
++++ b/src/ui/sdl3/sdl3_ui_driver.cpp
+@@ -576,6 +576,12 @@ Result<void> SDL3UIDriver::OpenWindow(const WindowConfig& config) {
+     return Err(ErrorCategory::kRuntime, "a window is already open");
+   }
+   SDL_WindowFlags flags = SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY | SDL_WINDOW_HIDDEN;
++#if REX_PLATFORM_MAC
++  // Let macOS scale the drawable without changing the window's size in points.
++  if (!SDL_GetHintBoolean("REX_MAC_RETINA", true)) {
++    flags &= ~SDL_WINDOW_HIGH_PIXEL_DENSITY;
++  }
++#endif
+ #if REX_PLATFORM_ANDROID
+   // SDL replaces the orientation of the activity when it creates a resizable window. Without this
+   // hint it selects the orientation of the user's rotation setting, portrait on a locked phone.

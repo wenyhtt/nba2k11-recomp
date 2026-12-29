@@ -1,12 +1,21 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
-case "${1:-}" in
-  --low) size=960x540; shift ;;
-  --480p) size=854x480; shift ;;
-  --720p) size=1280x720; shift ;;
-  *) size= ;;
-esac
+export REX_MAC_RETINA=0
+# Keep the 512 MiB guest buffer out of scarce private GPU memory on Renoir.
+export REX_MAC_SHARED_BUFFER="${REX_MAC_SHARED_BUFFER:-1}"
+size=
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --low) size=960x540 ;;
+    --480p) size=854x480 ;;
+    --720p) size=1280x720 ;;
+    --retina) export REX_MAC_RETINA=1 ;;
+    --fps) export NBA_LOG_FPS=1 ;;
+    *) break ;;
+  esac
+  shift
+done
 if [ -n "$size" ]; then
   # Windowed mode avoids the full desktop swapchain on Retina displays.
   set -- --ui.fullscreen=false --ui.resolution="$size" \

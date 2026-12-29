@@ -8,10 +8,12 @@
 #include "generated/default/nba2k11_init.h"
 #ifdef NBA_MENU_TEST
 #include <SDL3/SDL.h>
+#endif
+#include <rex/gpu/graphics_system.h>
+#include <chrono>
 #include <thread>
 #include <cstdlib>
 #include <cstdio>
-#endif
 
 class Nba2k11App : public rex::app::TitleApp {
  public:
@@ -20,8 +22,32 @@ class Nba2k11App : public rex::app::TitleApp {
  protected:
 #ifdef NBA_MENU_TEST
   std::jthread test;
+#endif
+  std::jthread stats;
+  void OnTitleExit(rex::kernel::TitleExitReason reason) override {
+    stats = {};
+#ifdef NBA_MENU_TEST
+    test = {};
+#endif
+    TitleApp::OnTitleExit(reason);
+  }
+  void StartFrameLog() {
+    stats = std::jthread([&gpu = GetGraphics()](std::stop_token stop) {
+      using namespace std::chrono;
+      const auto start = steady_clock::now();
+      while (!stop.stop_requested()) {
+        auto frame = gpu.GetFrameStats();
+        std::fprintf(stderr, "Frame sample: %llu ms %llu frames %.2f fps %.2f ms/frame\n",
+                     static_cast<unsigned long long>(duration_cast<milliseconds>(steady_clock::now() - start).count()),
+                     static_cast<unsigned long long>(frame.frame_count), frame.fps, frame.frame_time_ms);
+        for (int i = 0; i < 10 && !stop.stop_requested(); ++i) std::this_thread::sleep_for(100ms);
+      }
+    });
+  }
+#ifdef NBA_MENU_TEST
   void RunMenuTest() {
     if (!std::getenv("NBA_MENU_TEST")) return;
+    if (!stats.joinable()) StartFrameLog();
     int count = 0;
     auto windows = SDL_GetWindows(&count);
     auto id = count == 1 ? SDL_GetWindowID(windows[0]) : 0;
@@ -72,6 +98,7 @@ class Nba2k11App : public rex::app::TitleApp {
     auto& fs = title.GetFileSystem();
     if (auto result = fs.Mount(cache); !result) return result;
     if (auto result = fs.Link("cache:", cache.path); !result) return result;
+    if (std::getenv("NBA_LOG_FPS")) StartFrameLog();
 #ifdef NBA_MENU_TEST
     RunMenuTest();
 #endif

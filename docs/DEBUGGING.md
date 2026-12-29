@@ -50,4 +50,26 @@ thread stacks and frame activity before changing any function mappings.
 
 - Missing xxHash, SDL3 and Catch2 CMake files: configuration raced the recursive checkout. Completing the pinned submodules and reconfiguring resolved it.
 - Nonconstant template argument during SDK build: see [Apple Clang patch](PATCHES.md).
+
+## Renoir stalls (2026-12-29)
+
+MoltenVK reported 3072 MB available but sparse binding was unavailable.
+The SDK allocated a full 512 MiB device-local guest buffer. During the
+480p transition, system-wide free VRAM dipped below 2 MiB, eviction waits
+appeared and the swapout counter rose by 23,891 pages. Pressure samples
+remained normal. `-NRedUMA` was present; the upstream NootedRed checkout
+at `9ff85a6` lacked that literal flag. The installed build's behavior is unknown.
+
+Using the first and last title frame counters sampled within 50–72 seconds
+of launch gave 2.41 FPS stock and 11.63 / 11.70 FPS with the shared buffer.
+Both shared runs recorded zero eviction wait samples above zero and no new
+swapouts, though free VRAM still dipped low. Disabling primary-buffer-end
+submissions and anisotropic filtering together gave 11.60 FPS; dropped both
+overrides. These are fresh-profile, time-based comparisons, with no visual
+scene matching, desktop latency measurement or live gameplay verification.
+
+Follow-up: `--gpu.vulkan.render_target_path=fsi` stalled at three title
+frames and required forced shutdown. Keep the default framebuffer path.
+Disabling occlusion queries yielded 12.71 FPS versus 12.52 with defaults
+in a subsequent 50–72 s control. A single pair cannot establish a benefit.
 - Standalone synthetic test: direct Clang invocation needed `-fexperimental-library` for `std::jthread` and `-DREX_PHYSICAL_OFFSET_IN_CODE=0` to match this SDK build. Prefer the SDK's CMake targets for the game.
