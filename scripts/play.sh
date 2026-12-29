@@ -15,7 +15,7 @@ while [ "$#" -gt 0 ]; do
 Usage: ./scripts/play.sh [launcher options] [ReXGlue flags]
   --controller       Physical gamepad (default)
   --keyboard         Map keys to a virtual gamepad
-  --480p | --low | --720p   Window size: 854x480, 960x540 or 1280x720
+  --720p             Use a 1280x720 window
   --retina           Enable high-density output
   --fps              Print frame statistics to the terminal
   --low-vram         Reduce Vulkan texture cache limits
@@ -24,9 +24,10 @@ EOF
       exit 0 ;;
     --controller) input=controller ;;
     --keyboard) input=keyboard ;;
-    --low) size=960x540 ;;
-    --480p) size=854x480 ;;
     --720p) size=1280x720 ;;
+    --low|--480p)
+      echo "Removed window preset: $1. Use --720p." >&2
+      exit 2 ;;
     --retina) export REX_MAC_RETINA=1 ;;
     --fps) export NBA_LOG_FPS=1 ;;
     --low-vram) low_vram=true ;;

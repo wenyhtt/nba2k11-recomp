@@ -11,7 +11,7 @@ run.mkdir()
 print(run, flush=True)
 with (run / "run.log").open("wb") as log:
     game = subprocess.Popen(
-        ["scripts/play.sh", "--keyboard", "--480p", *sys.argv[1:],
+        ["scripts/play.sh", "--keyboard", "--720p", *sys.argv[1:],
          f"--app.user_root={run.resolve()}/user", "--log.categories.filesystem=debug"],
         env=dict(os.environ, NBA_MENU_TEST=str(run.resolve())), stdout=log, stderr=subprocess.STDOUT)
     try:

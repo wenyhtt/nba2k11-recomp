@@ -12,7 +12,7 @@
 | Keyboard / menu | User confirmed keyboard input and visible main menu |
 | Fresh profile at 480p | Title → dark loading screen (~21 s) → tunnel → players → arena confirmed from rendered frames |
 | Cache cleanup | Automated test reproduced 33 failed opens per missing entry; patched test had zero failed cache opens |
-| Scaled presentation | Verified 854×480, 960×540 and 1280×720 at 1×, plus 1708×960 Retina control |
+| Window preset | 1280×720 at 1×. Earlier 480p measurements used a retired preset |
 | Renoir 480p intro, 50–72 s | Shared Vulkan buffer: 11.63 and 11.70 title FPS vs 2.41 stock; [method](docs/DEBUGGING.md) |
 | Live match | User confirmed play. Independently verified tip-off and possessions; 11.34 title FPS at 480p over the 240–300 s match window |
 | Automated arena sequence | 7.94 title FPS at 90–112 s; main viewport 1280×720 at 480p output |

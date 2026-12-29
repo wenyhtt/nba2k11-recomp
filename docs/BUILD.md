@@ -60,20 +60,23 @@ Use `./scripts/play.sh` for a controller (default) or `./scripts/play.sh --keybo
 for the [keyboard layout](../README.md#keyboard-layout). Both modes support
 the same launch options. Run `./scripts/play.sh --help` for a list.
 
-`./scripts/play.sh --480p --fps` was smoke
+`./scripts/play.sh --720p --fps` was smoke
 tested in Release with automation off. Frame samples go to stderr.
 
-To compare startup front buffers, run `./scripts/play.sh --480p
---log.categories.gpu=debug --app.user_root="$PWD/build/sizing-user"` and
-repeat with `--720p`. Compare `XELOG_GPU PRESENT` with `VulkanPresenter: Created`.
+To check the startup front buffer, run `./scripts/play.sh --720p
+--log.categories.gpu=debug --app.user_root="$PWD/build/sizing-user"`.
+Compare `XELOG_GPU PRESENT` with `VulkanPresenter: Created`.
 
-The [resolution presets](../README.md#scaled-resolution) request 1× output.
+The [720p window preset](../README.md#window-size) requests 1× output.
 For a direct controller launch, prefix the launch command with
 `REX_MAC_RETINA=0` to do the same. Look for `VulkanPresenter: Created`
 in the newest Release log to check the actual presentation dimensions.
 Existing SDK checkouts need the new patch, SDK install and app relink.
 
 ## Automated menu test (macOS, installed SDK)
+
+Tests launch at 1280×720 by default. Earlier 854×480 results use a
+different presentation size and should be compared separately.
 
 From the project root after configuring the SDK prefix above:
 
@@ -141,7 +144,7 @@ git clone https://github.com/ibuhs/Xenalloy.git tools/Xenalloy
 git -C tools/Xenalloy checkout --detach 5dfa6fb365a590d85f87d81871d76148689ab1b5
 sh tools/Xenalloy/fetch.sh
 python3.13 -B scripts/build-xenalloy.py --install
-./scripts/play.sh --480p --metal --fps
+./scripts/play.sh --720p --metal --fps
 ```
 
 `fetch.sh` downloads pinned XeniOS, its submodules, game patch metadata and

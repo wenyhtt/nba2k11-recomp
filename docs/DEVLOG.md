@@ -154,3 +154,10 @@ default; automated menu tests explicitly select `--keyboard`. Verified
 help, 480p FPS logging and clean shutdown with default Vulkan, keyboard
 plus low VRAM, and controller mode plus Metal. No physical gamepad was
 detected during these checks. Next: verify live controller input.
+
+### 2026-12-29 — Window presets
+
+Retired the 480p and 540p window presets and switched automated menu tests
+to 720p. Both retired flags exit with a usage error. Verified 1280×720
+Vulkan presentation, FPS logging and clean shutdown. Earlier match results
+retain their original output sizes. Next: benchmark both drivers at 720p.
