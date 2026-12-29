@@ -187,3 +187,9 @@ Reviewed AMD's SDK and both local presentation paths. Documented the
 platform gap, unverified motion inputs and low source frame rate in
 [research notes](RESEARCH.md#fsr-frame-generation-on-radeon-renoir-2026-12-30).
 No game launch or renderer changes. Next: time the 720p rendering passes.
+
+### 2026-12-30 — Performance roadmap
+
+Prioritized live profiling, internal scaling and MSAA comparisons before
+the 30 FPS checkpoint and optional Metal interpolation research. No new
+measurements. Next: establish matched 720p baselines on both renderers.
