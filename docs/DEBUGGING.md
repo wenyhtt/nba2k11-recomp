@@ -33,7 +33,7 @@ The 26-second startup test confirmed the link and no cache mount errors,
 but did not reproduce the menu selection. The separate `UPDATE:` lookup
 and physical allocation warnings remain.
 
-Run `./scripts/play-keyboard.sh --log.categories.filesystem=debug` and
+Run `./scripts/play.sh --log.categories.filesystem=debug` and
 repeat the same menu selection. Inspect the newest log under
 `out/build/mac-amd64/Release/logs/` for `cache:`, `.iff` and GPU errors.
 If the screen stays black with successful file access, capture guest

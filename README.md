@@ -12,11 +12,23 @@ This unofficial project contains no NBA 2K11 executable, game assets or
 generated game code. The SDK patch and ReXGlue template portions are
 covered by the [ReXGlue license](patches/ReXGlue-LICENSE.txt).
 
-## Keyboard quick test
+## Play
 
-Run `./scripts/play-keyboard.sh` from the project root. Focus the game
-window, press Return for Start, navigate with arrows and confirm with Space.
-Use the regular [launch command](docs/BUILD.md) for controller testing.
+Run `./scripts/play.sh` from the project root. Physical controllers are the
+default. Connect a DualShock 4 by USB or Bluetooth, focus the game window,
+and use Options for Start and Cross for A. The game displays Xbox prompts.
+
+| Input | Command |
+| --- | --- |
+| Controller | `./scripts/play.sh` |
+| Keyboard | `./scripts/play.sh --keyboard` |
+
+Both modes support the same graphics options. Run `./scripts/play.sh --help`
+to list them.
+
+### Keyboard layout
+
+With `--keyboard`, press Return for Start, navigate with arrows and confirm with Space.
 
 | Xbox 360 control | Keys |
 | --- | --- |
@@ -34,28 +46,27 @@ Keys give digital input. Mouse movement is disabled for this layout.
 
 ### Scaled resolution
 
-The keyboard launcher defaults to one drawable pixel per window point.
+The launcher defaults to one drawable pixel per window point.
 macOS scales the result to the display. Add `--retina` for sharper output.
 Put launcher options before SDK flags.
 
 | Command | Verified Vulkan output |
 | --- | --- |
-| `./scripts/play-keyboard.sh --480p` | 854×480 |
-| `./scripts/play-keyboard.sh --low` | 960×540 |
-| `./scripts/play-keyboard.sh --720p` | 1280×720 |
-| `./scripts/play-keyboard.sh --480p --retina` | 1708×960 on a 2× display |
+| `./scripts/play.sh --480p` | 854×480 |
+| `./scripts/play.sh --low` | 960×540 |
+| `./scripts/play.sh --720p` | 1280×720 |
+| `./scripts/play.sh --480p --retina` | 1708×960 on a 2× display |
 
 These presets use windowed mode and 1× draw scaling. The game may use
 fixed internal render targets. Compare speed at the same point in gameplay.
 
 The launcher also requests shared storage for ReXGlue's 512 MiB Vulkan
 buffer. On Radeon Renoir this reduced eviction stalls during the intro.
-Compare with `REX_MAC_SHARED_BUFFER=0 ./scripts/play-keyboard.sh --480p`.
+Compare with `REX_MAC_SHARED_BUFFER=0 ./scripts/play.sh --480p`.
 Add `--fps` to print title frame counts and FPS to the terminal once per
-second. For a physical controller, use
-`./scripts/play-keyboard.sh --480p --fps --hid.mnk_mode=false`.
+second.
 
-On memory-constrained GPUs, try `./scripts/play-keyboard.sh --480p --low-vram`.
+On memory-constrained GPUs, try `./scripts/play.sh --480p --low-vram`.
 This optional preset trims cached textures sooner. The two Renoir tests
 reported 69–95 MiB lower median system-wide VRAM use during the match.
 Other scenes may reload textures more often. Omit the flag to restore defaults.
@@ -65,10 +76,10 @@ Other scenes may reload textures more often. Omit the flag to restore defaults.
 After [building Xenalloy](docs/BUILD.md#experimental-xenalloy-driver), run:
 
 ```sh
-./scripts/play-keyboard.sh --480p --metal --fps
+./scripts/play.sh --480p --metal --fps
 ```
 
-Add `--hid.mnk_mode=false` for a physical controller. Omit `--metal` to
+Omit `--metal` to
 use Vulkan via MoltenVK. `--low-vram` only applies to the Vulkan path.
 On Radeon Renoir, a warm-cache Metal run reached live play at 12.08 title
 FPS in the 240–300 s window. Expect first-use shader stalls. Full-match

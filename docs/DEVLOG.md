@@ -33,7 +33,7 @@ symbol addresses and dylib dependencies. Launched against `private/`,
 observed Vulkan draw activity and stopped the process at the 20-second
 test limit. Next: verify actual frame presentation and menu input.
 
-Added `scripts/play-keyboard.sh` using ReXGlue's virtual gamepad. Checked
+Added keyboard support using ReXGlue's virtual gamepad. Checked
 27 SDK options and 26 distinct keys. A 15-second launch from `build/`
 logged SDL initialization and user 0 connection (`build/keyboard-boot.log`).
 The missing `gamecontrollerdb.txt` warning persisted. Next: check Return,
@@ -48,7 +48,7 @@ propagating SDK `Result<void>` directly and wrapping filesystem errors in
 retest the exact transition; the black screen fix remains unconfirmed.
 
 Reviewed run 009: `cache:` linked successfully, but 393 names returned
-`0xc0000034` 33 times each. Added optional windowed presets to the keyboard
+`0xc0000034` 33 times each. Added optional windowed presets to the
 launcher. Two 13-second tests confirmed 1920×1080 (`--low`) and 1708×960
 (`--480p`) presentation on the 2× screen, with controller detection in both.
 No FPS measurement or gameplay verification. Next: trace cache fallbacks.
@@ -65,7 +65,7 @@ failed cache opens. Restored the stock Vulkan library and repeated the log
 test (12 inputs, zero failed cache opens, clean shutdown). Rebuilt Release
 with automation disabled. Next: verify tip-off and existing-profile play.
 
-Added a macOS SDL density switch and made 1× the keyboard launcher default.
+Added a macOS SDL density switch and made 1× the launcher default.
 Verified `--480p`, `--low` and `--720p` at their requested Vulkan output
 dimensions. `--480p --retina` restored 1708×960. The 1× 480p automated run
 sent 12 inputs, reached cache cleanup, reported zero failed cache opens and
@@ -146,3 +146,11 @@ The test sent 12 inputs, logged zero failed cache opens and exited 0.
 Removed temporary capture code, rebuilt with automation off, smoke-tested
 both launch paths and verified the stock Vulkan library. Metal remains
 opt-in. Next: isolate remaining GPU passes and check shutdown warnings.
+
+### 2026-12-29 — Shared launcher
+
+Renamed the launcher to `scripts/play.sh`. Physical controllers are the
+default; automated menu tests explicitly select `--keyboard`. Verified
+help, 480p FPS logging and clean shutdown with default Vulkan, keyboard
+plus low VRAM, and controller mode plus Metal. No physical gamepad was
+detected during these checks. Next: verify live controller input.

@@ -5,10 +5,25 @@ export REX_MAC_RETINA=0
 # Keep the 512 MiB guest buffer out of scarce private GPU memory on Renoir.
 export REX_MAC_SHARED_BUFFER="${REX_MAC_SHARED_BUFFER:-1}"
 size=
+input=controller
 low_vram=false
 metal=false
 while [ "$#" -gt 0 ]; do
   case "$1" in
+    -h|--help)
+      cat <<'EOF'
+Usage: ./scripts/play.sh [launcher options] [ReXGlue flags]
+  --controller       Physical gamepad (default)
+  --keyboard         Map keys to a virtual gamepad
+  --480p | --low | --720p   Window size: 854x480, 960x540 or 1280x720
+  --retina           Enable high-density output
+  --fps              Print frame statistics to the terminal
+  --low-vram         Reduce Vulkan texture cache limits
+  --metal            Use experimental Xenalloy instead of Vulkan
+EOF
+      exit 0 ;;
+    --controller) input=controller ;;
+    --keyboard) input=keyboard ;;
     --low) size=960x540 ;;
     --480p) size=854x480 ;;
     --720p) size=1280x720 ;;
@@ -48,8 +63,8 @@ if [ ! -x "$game" ]; then
   echo "Missing Release executable. See docs/BUILD.md." >&2
   exit 1
 fi
-exec "$game" --title.game_root=private \
-  --hid.mnk_mode=true --hid.mnk_mouse=false --hid.mnk_passthrough=false \
+if [ "$input" = keyboard ]; then
+  set -- --hid.mnk_mode=true --hid.mnk_mouse=false --hid.mnk_passthrough=false \
   --hid.keybind_start=Return --hid.keybind_back=Tab \
   --hid.keybind_a=Space,J --hid.keybind_b=Backspace,K \
   --hid.keybind_x=U --hid.keybind_y=I \
@@ -63,3 +78,7 @@ exec "$game" --title.game_root=private \
   --hid.keybind_left_trigger=Q --hid.keybind_right_trigger=E \
   --hid.keybind_left_shoulder=1 --hid.keybind_right_shoulder=3 \
   "$@"
+else
+  set -- --hid.mnk_mode=false "$@"
+fi
+exec "$game" --title.game_root=private "$@"

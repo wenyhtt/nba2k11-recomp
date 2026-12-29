@@ -56,18 +56,18 @@ Launch from the repository root:
 Keep the adjacent runtime libraries and `vulkan/` directory. `otool -L`
 also reports `/opt/local/lib/libiconv.2.dylib` on this build.
 
-For the [keyboard layout](../README.md#keyboard-quick-test), run
-`./scripts/play-keyboard.sh`. It passes ReXGlue HID options at launch;
-no rebuild is required.
+Use `./scripts/play.sh` for a controller (default) or `./scripts/play.sh --keyboard`
+for the [keyboard layout](../README.md#keyboard-layout). Both modes support
+the same launch options. Run `./scripts/play.sh --help` for a list.
 
-`./scripts/play-keyboard.sh --480p --fps --hid.mnk_mode=false` was smoke
+`./scripts/play.sh --480p --fps` was smoke
 tested in Release with automation off. Frame samples go to stderr.
 
-To compare startup front buffers, run `./scripts/play-keyboard.sh --480p
+To compare startup front buffers, run `./scripts/play.sh --480p
 --log.categories.gpu=debug --app.user_root="$PWD/build/sizing-user"` and
 repeat with `--720p`. Compare `XELOG_GPU PRESENT` with `VulkanPresenter: Created`.
 
-The [keyboard presets](../README.md#scaled-resolution) request 1× output.
+The [resolution presets](../README.md#scaled-resolution) request 1× output.
 For a direct controller launch, prefix the launch command with
 `REX_MAC_RETINA=0` to do the same. Look for `VulkanPresenter: Created`
 in the newest Release log to check the actual presentation dimensions.
@@ -141,7 +141,7 @@ git clone https://github.com/ibuhs/Xenalloy.git tools/Xenalloy
 git -C tools/Xenalloy checkout --detach 5dfa6fb365a590d85f87d81871d76148689ab1b5
 sh tools/Xenalloy/fetch.sh
 python3.13 -B scripts/build-xenalloy.py --install
-./scripts/play-keyboard.sh --480p --metal --fps
+./scripts/play.sh --480p --metal --fps
 ```
 
 `fetch.sh` downloads pinned XeniOS, its submodules, game patch metadata and

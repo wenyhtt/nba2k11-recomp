@@ -23,7 +23,7 @@ and the deployed library compared byte-for-byte with the original.
 `patches/rexglue-mac-retina.patch` targets the SDL3 UI driver at the same
 SDK revision. When `REX_MAC_RETINA=0`, clear `SDL_WINDOW_HIGH_PIXEL_DENSITY`
 before window creation so SDL uses point dimensions for the Metal drawable.
-The SDK keeps its upstream default when unset. The keyboard launcher sets
+The SDK keeps its upstream default when unset. The launcher sets
 zero unless `--retina` is passed. No global display settings are changed.
 
 ## Vulkan guest buffer on macOS
@@ -31,7 +31,7 @@ zero unless `--retina` is passed. No global display settings are changed.
 `patches/rexglue-mac-shared-buffer.patch` lets `REX_MAC_SHARED_BUFFER=1`
 prefer host-visible, coherent memory for the non-sparse guest buffer.
 If no compatible coherent type exists, the device-local selection remains.
-The keyboard launcher opts in by default. Other Vulkan allocations are unchanged.
+The launcher opts in by default. Other Vulkan allocations are unchanged.
 
 ## Xenalloy x86_64 compatibility
 
