@@ -1,0 +1,35 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+case "${1:-}" in
+  --low) size=960x540; shift ;;
+  --480p) size=854x480; shift ;;
+  --720p) size=1280x720; shift ;;
+  *) size= ;;
+esac
+if [ -n "$size" ]; then
+  # Windowed mode avoids the full desktop swapchain on Retina displays.
+  set -- --ui.fullscreen=false --ui.resolution="$size" \
+    --ui.window_width="${size%x*}" --ui.window_height="${size#*x}" \
+    --gpu.resolution_scale_x=1 --gpu.resolution_scale_y=1 "$@"
+fi
+game=./out/build/mac-amd64/Release/nba2k11
+if [ ! -x "$game" ]; then
+  echo "Missing Release executable. See docs/BUILD.md." >&2
+  exit 1
+fi
+exec "$game" --title.game_root=private \
+  --hid.mnk_mode=true --hid.mnk_mouse=false --hid.mnk_passthrough=false \
+  --hid.keybind_start=Return --hid.keybind_back=Tab \
+  --hid.keybind_a=Space,J --hid.keybind_b=Backspace,K \
+  --hid.keybind_x=U --hid.keybind_y=I \
+  --hid.keybind_dpad_up=Up --hid.keybind_dpad_down=Down \
+  --hid.keybind_dpad_left=Left --hid.keybind_dpad_right=Right \
+  --hid.keybind_lstick_up=W --hid.keybind_lstick_down=S \
+  --hid.keybind_lstick_left=A --hid.keybind_lstick_right=D \
+  --hid.keybind_rstick_up=T --hid.keybind_rstick_down=G \
+  --hid.keybind_rstick_left=F --hid.keybind_rstick_right=H \
+  --hid.keybind_lstick_press=C --hid.keybind_rstick_press=V \
+  --hid.keybind_left_trigger=Q --hid.keybind_right_trigger=E \
+  --hid.keybind_left_shoulder=1 --hid.keybind_right_shoulder=3 \
+  "$@"

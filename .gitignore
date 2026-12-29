@@ -1,0 +1,13 @@
+*.iso
+*.xex
+/private/
+/ppc/
+/build/
+/tools/
+/generated/
+/out/
+*.log
+.DS_Store
+__pycache__/
+*.iff
+*.xexp

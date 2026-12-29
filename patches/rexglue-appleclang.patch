@@ -1,0 +1,31 @@
+diff --git a/src/kernel/xboxkrnl/xboxkrnl_crypt.cpp b/src/kernel/xboxkrnl/xboxkrnl_crypt.cpp
+index 9465b38..387d9ee 100644
+--- a/src/kernel/xboxkrnl/xboxkrnl_crypt.cpp
++++ b/src/kernel/xboxkrnl/xboxkrnl_crypt.cpp
+@@ -772,7 +772,8 @@ REX_STATIC_ASSERT_SIZE(XECRYPT_AES_STATE, 0x160);
+ 
+ /** AES key schedule in guest memory, the words of EXCRYPT_AES_SCHEDULE in big endian. */
+ struct AESSchedule {
+-  be_u32 words[sizeof(EXCRYPT_AES_SCHEDULE) / sizeof(u32)];
++  static constexpr size_t word_count = sizeof(EXCRYPT_AES_SCHEDULE) / sizeof(u32);
++  be_u32 words[word_count];
+ };
+ REX_STATIC_ASSERT_SIZE(AESSchedule, 0x1D4);
+ 
+@@ -827,14 +828,14 @@ void ToHost(const XECRYPT_AES_STATE& title, EXCRYPT_AES_STATE& host) {
+ }
+ 
+ void ToHost(const AESSchedule& title, EXCRYPT_AES_SCHEDULE& host) {
+-  std::array<u32, std::size(title.words)> words;
++  std::array<u32, AESSchedule::word_count> words;
+   std::transform(std::begin(title.words), std::end(title.words), words.begin(),
+                  [](const be_u32& word) { return static_cast<u32>(word); });
+   std::memcpy(&host, words.data(), sizeof(host));
+ }
+ 
+ void ToGuest(const EXCRYPT_AES_SCHEDULE& host, AESSchedule& title) {
+-  std::array<u32, std::size(title.words)> words;
++  std::array<u32, AESSchedule::word_count> words;
+   std::memcpy(words.data(), &host, sizeof(host));
+   std::copy(words.begin(), words.end(), std::begin(title.words));
+ }

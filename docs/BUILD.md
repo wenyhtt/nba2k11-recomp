@@ -1,0 +1,82 @@
+# Building on macOS x86_64
+
+This machine uses macOS 15.8.3, Apple Clang 17 (Xcode 16.4), Ninja,
+CMake 3.31.12 and Vulkan 1.4.363 with MoltenVK. Upstream recommends Xcode 26+
+and a Vulkan SDK >= 1.4.328. The preset targets x86-64-v3.
+
+For a fresh SDK checkout only, from the project root:
+
+```sh
+git clone https://github.com/rexglue/rexglue-sdk.git tools/rexglue-sdk
+git -C tools/rexglue-sdk checkout 62ca06cdb403dcd7c3b87407d8295d6ec90d5e60
+git -C tools/rexglue-sdk submodule update --init --recursive
+git -C tools/rexglue-sdk apply ../../patches/rexglue-appleclang.patch
+```
+
+Configure from `tools/rexglue-sdk`:
+
+```sh
+cmake --preset mac-amd64
+cmake --build out/build/mac-amd64 --config Release --target rexglue -j 4
+ctest --test-dir out/build/mac-amd64 -C Release -R '^rexglue_exit_code_(version|help)$' --output-on-failure
+cmake --build out/build/mac-amd64 --config Release --target install -j 4
+```
+
+From the project root, with the [verified input](RECOMPILATION.md) locally available:
+
+```sh
+mkdir -p build
+tools/rexglue-sdk/out/mac-amd64/Release/rexglue codegen nba2k11_manifest.toml > build/codegen.log 2>&1
+```
+
+Save earlier logs before rerunning. Check the exit status and validation summary.
+CLI success alone does not establish that the game links or launches.
+
+For runtime data, run `python3 -B scripts/stage_data.py` from the root.
+It checks the entire ISO hash before using disc-specific offsets, copies
+six files to `private/` and excludes the on-disc executable and system update.
+Run it a second time to compare the files byte-for-byte. Existing files
+are never overwritten; a mismatch stops the script.
+
+Configure the host from the repository root and start the Release build:
+
+```sh
+cmake --preset mac-amd64 -DCMAKE_PREFIX_PATH="$PWD/tools/rexglue-sdk/out/install/mac-amd64"
+cmake --build --preset mac-amd64-release -j 4 > build/native.log 2>&1
+```
+
+Launch from the repository root:
+
+```sh
+./out/build/mac-amd64/Release/nba2k11 --title.game_root=private
+```
+
+Keep the adjacent runtime libraries and `vulkan/` directory. `otool -L`
+also reports `/opt/local/lib/libiconv.2.dylib` on this build.
+
+For the [keyboard layout](../README.md#keyboard-quick-test), run
+`./scripts/play-keyboard.sh`. It passes ReXGlue HID options at launch;
+no rebuild is required.
+
+`./scripts/play-keyboard.sh --low` and `./scripts/play-keyboard.sh --480p`
+were launch-tested. Look for `VulkanPresenter: Created` in the newest
+Release log to check the actual presentation dimensions.
+
+## Automated menu test (macOS, installed SDK)
+
+From the project root after configuring the SDK prefix above:
+
+```sh
+cmake --preset mac-amd64 -DNBA_MENU_TEST=ON
+cmake --build --preset mac-amd64-release -j 4
+python3 -B scripts/menu-test.py
+cmake --preset mac-amd64 -DNBA_MENU_TEST=OFF
+cmake --build --preset mac-amd64-release -j 4
+```
+
+The test sends Return and Space inside the game's SDL queue, with a fresh
+`app.user_root` under `build/menu-*/`. It collects stack samples and logs,
+then requests shutdown after about 100 seconds. It checks the cache path
+was exercised and failed opens did not recur. It does not assert visual
+progress. Set `NBA_TEST_BASELINE=1` for a comparison with the hook disabled.
+Use `NBA_TEST_SAMPLES=11` for a roughly 200-second run. Restore OFF afterward.
