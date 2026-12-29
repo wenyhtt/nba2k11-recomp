@@ -111,6 +111,18 @@ textures = textures.replace("case xenos::TextureFormat::k_4_4_4_4:\n    case xen
 # On Renoir, apply the title's red/blue swap in the gamma kernel. Texture
 # view swizzling alone left the guest picture blue on this driver.
 commands = (metal / "metal_command_processor.cc").read_text()
+crowd = rex / "src/gpu/xenos/vulkan/nba_crowd.h"
+if not crowd.is_file():
+    raise SystemExit("Apply patches/rexglue-mac-crowd.patch to the SDK first.")
+shutil.copy2(crowd, overlay / "metal/nba_crowd.h")
+anchor = "  bool memexport_used = memexport_used_vertex || memexport_used_pixel;"
+if commands.count(anchor) != 1:
+    raise SystemExit("Unexpected Xenalloy draw path; check the pinned revision.")
+commands = '#include "nba_crowd.h"\n' + commands.replace(anchor, anchor + """
+  if (pixel_shader && nba2k11::SkipCrowd(vertex_shader->ucode_data_hash(),
+                                        pixel_shader->ucode_data_hash(), memexport_used)) {
+    return true;
+  }""")
 commands = commands.replace("bool force_swap_rb = has_swap_dest_swap && swap_dest_swap;",
                             "bool force_swap_rb = false;")
 (overlay / "metal/metal_command_processor.cc").write_text(commands)

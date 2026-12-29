@@ -49,3 +49,14 @@ cache script, and applies the following changes for the tested Radeon:
 
 Do not reuse these choices for other titles or upstream architectures
 without testing. No upstream submission is required.
+
+## Optional NBA 2K11 spectator filter
+
+`patches/rexglue-mac-crowd.patch` adds an opt-in exact shader-pair filter to
+ReXGlue's Vulkan Xenos command processor. The Xenalloy wrapper copies the
+same helper into its working renderer and applies it to the Metal command
+processor. `scripts/play.sh --no-crowd` sets `NBA_NO_CROWD=1`; filtering
+requires an exact VS/PS pair match and never skips a memory-export draw.
+The hashes and evidence are recorded in
+[recompilation notes](RECOMPILATION.md#opt-in-spectator-filtering-2026-12-30).
+This is title-specific and may not hide every spectator.

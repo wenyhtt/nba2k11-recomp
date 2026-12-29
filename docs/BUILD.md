@@ -13,6 +13,7 @@ git -C tools/rexglue-sdk submodule update --init --recursive
 git -C tools/rexglue-sdk apply ../../patches/rexglue-appleclang.patch
 git -C tools/rexglue-sdk apply ../../patches/rexglue-mac-retina.patch
 git -C tools/rexglue-sdk apply ../../patches/rexglue-mac-shared-buffer.patch
+git -C tools/rexglue-sdk apply ../../patches/rexglue-mac-crowd.patch
 ```
 
 Configure from `tools/rexglue-sdk`:
@@ -76,6 +77,8 @@ For a direct controller launch, prefix the launch command with
 `REX_MAC_RETINA=0` to do the same. Look for `VulkanPresenter: Created`
 in the newest Release log to check the actual presentation dimensions.
 Existing SDK checkouts need the new patch, SDK install and app relink.
+The crowd option requires the project-specific SDK patch above. Rebuild the
+SDK, reinstall it and relink the game after applying that patch.
 
 ## Automated menu test (macOS, installed SDK)
 

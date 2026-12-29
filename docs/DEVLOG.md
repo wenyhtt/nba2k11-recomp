@@ -169,3 +169,14 @@ launcher syntax and help. A standalone ImGui harness produced draw data for
 idle and simulated 12 FPS frames with real macOS counters and no keyboard
 or mouse capture. No game launch. Next: verify placement, controller input
 and monitoring overhead in both renderers.
+
+### 2026-12-30 — Optional crowd filter
+
+Used saved Vulkan pass traces to identify two exact spectator VS/PS pairs,
+and confirmed the four hashes in prior Xenalloy shader logs. Added a shared
+memory-export-safe helper for Vulkan and Metal plus `--no-crowd`. Applied
+the SDK patch without disturbing its three unrelated local edits; rebuilt
+and installed ReXGlue, rebuilt the Xenalloy plugin (61 sources, 0 failed)
+and relinked Release. Standalone checks cover both pairs, exact-match
+behavior, memory-export preservation and default-off behavior. No game
+launch was performed. Next: compare normal and filtered live play.

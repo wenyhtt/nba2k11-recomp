@@ -97,3 +97,14 @@ a free throw and scoreboard updates. Sampled swaps 4400, 4800, 5200 and
 5600 had 2,279, 1,994, 2,166 and 2,318 draws. A different spectator shader
 pair accounted for 514–748 draws per sample. The introduction's peak
 draw count is a poor proxy for match performance.
+
+## Opt-in spectator filtering (2026-12-30)
+
+Saved Vulkan traces identify two exact vertex/pixel shader pairs:
+`A0F57C18805F87A5:A1C7F7275855FE76` dominated the introduction and
+`7E681A37B0DA2D42:6804F75F9236C957` appeared 514–748 times in each of four
+sampled live-match swaps. Xenalloy's Metal shader logs contain all four
+hashes. `--no-crowd` filters only these exact pairs and preserves draws with
+memory exports. It is a title-specific approximation: other spectator
+shader pairs or views may remain. The earlier omission test found only a
+small FPS change, so no performance gain is claimed.

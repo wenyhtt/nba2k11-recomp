@@ -20,6 +20,7 @@
 | Audio output, saves, full match completion | Unverified |
 | Low VRAM preset | Two tests showed 69–95 MiB lower median system-wide video memory in use; see [measurements](docs/DEBUGGING.md#texture-budget-on-renoir) |
 | Performance overlay | `--perf` built in Release; verified standalone ImGui draw data and macOS counters. In-game display pending. |
+| Optional crowd filter | `--no-crowd` built for Vulkan and Xenalloy; shader-pair filter unit-checked. Visual and matched-FPS comparison pending. |
 | Native Metal | Xenalloy x86_64 linked against ReXGlue 0.16.1; live play verified at 854×480, 12.08 title FPS with warm cache at 240–300 s |
 
 The six data files in `private/` matched the ISO byte-for-byte on a second

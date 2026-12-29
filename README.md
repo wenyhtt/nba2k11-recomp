@@ -64,6 +64,12 @@ This optional preset trims cached textures sooner. The two Renoir tests
 reported 69–95 MiB lower median system-wide VRAM use during the match.
 Other scenes may reload textures more often. Omit the flag to restore defaults.
 
+For an experimental rendering option, `./scripts/play.sh --no-crowd` skips
+two exact spectator shader pairs identified in arena traces. It may remove
+some, not necessarily all, spectators; it is off by default and is not a
+general performance preset. The earlier spectator-removal measurement showed
+only a small FPS change.
+
 ### Performance overlay
 
 ```sh

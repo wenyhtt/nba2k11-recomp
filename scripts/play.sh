@@ -19,6 +19,7 @@ Usage: ./scripts/play.sh [launcher options] [ReXGlue flags]
   --retina           Enable high-density output
   --fps              Print frame statistics to the terminal
   --perf             Show frame history, CPU, GPU and memory in game
+  --no-crowd         Hide known arena spectator draws (experimental)
   --low-vram         Reduce Vulkan texture cache limits
   --metal            Use experimental Xenalloy instead of Vulkan
 EOF
@@ -32,6 +33,7 @@ EOF
     --retina) export REX_MAC_RETINA=1 ;;
     --fps) export NBA_LOG_FPS=1 ;;
     --perf) export NBA_PERF=1 ;;
+    --no-crowd) export NBA_NO_CROWD=1 ;;
     --low-vram) low_vram=true ;;
     --metal) metal=true ;;
     *) break ;;

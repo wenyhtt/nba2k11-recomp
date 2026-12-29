@@ -1,0 +1,45 @@
+diff --git a/src/gpu/xenos/vulkan/nba_crowd.h b/src/gpu/xenos/vulkan/nba_crowd.h
+new file mode 100644
+--- /dev/null
++++ b/src/gpu/xenos/vulkan/nba_crowd.h
+@@ -0,0 +1,18 @@
++#pragma once
++
++#include <cstdint>
++#include <cstdlib>
++
++namespace nba2k11 {
++inline bool SkipCrowd(std::uint64_t vs, std::uint64_t ps, bool memory_export) {
++  static const bool enabled = [] {
++    const char* flag = std::getenv("NBA_NO_CROWD");
++    return flag && flag[0] == '1' && flag[1] == '\0';
++  }();
++  if (!enabled || memory_export) return false;
++
++  // Exact guest shader pairs observed in introductions and live play.
++  return (vs == 0xA0F57C18805F87A5ULL && ps == 0xA1C7F7275855FE76ULL) ||
++         (vs == 0x7E681A37B0DA2D42ULL && ps == 0x6804F75F9236C957ULL);
++}
++}  // namespace nba2k11
+diff --git a/src/gpu/xenos/vulkan/command_processor.cpp b/src/gpu/xenos/vulkan/command_processor.cpp
+--- a/src/gpu/xenos/vulkan/command_processor.cpp
++++ b/src/gpu/xenos/vulkan/command_processor.cpp
+@@ -12,6 +12,7 @@
+ #include <algorithm>
+ #include <array>
+ #include <bit>
++#include "nba_crowd.h"
+ #include <cstdint>
+ #include <cstring>
+ #include <iterator>
+@@ -3191,6 +3192,10 @@
+     }
+   }
+   bool memexport_used_pixel = pixel_shader && (pixel_shader->GetMemExportEMWritten() != 0);
++  if (pixel_shader && nba2k11::SkipCrowd(vertex_shader->GetUcodeDataHash(),
++      pixel_shader->GetUcodeDataHash(), memexport_used_vertex || memexport_used_pixel)) {
++    return true;
++  }
+   if (is_rasterization_done &&
+       !draw_state::IsRasterizationDone(regs, primitive_polygonal, memexport_used_pixel)) {
+     is_rasterization_done = false;

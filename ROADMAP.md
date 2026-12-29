@@ -22,6 +22,8 @@
 - [x] Independently verify tip-off, possessions and the live scoreboard.
 - [ ] Measure GPU time by pass during live gameplay, including resolves and presentation.
 - [x] Add opt-in title FPS history, process and GPU counters.
+- [x] Add opt-in filter for the two observed spectator shader pairs.
+- [ ] Compare normal and `--no-crowd` play at matched internal resolution; inspect multiple arena views.
 - [ ] Check overlay legibility and overhead on Vulkan and native Metal.
 - [ ] Profile remaining GPU work and verify frame pacing during gameplay.
 - [x] Confirm a match can be played (user report) and add optional FPS logging.
