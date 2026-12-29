@@ -93,3 +93,9 @@ and a host-coherent buffer. Interlock stalled; disabling occlusion queries
 showed little difference. Kept renderer defaults. Verified `--fps` in
 Release with automation off. Next: capture repeatable live play with frame
 samples and separate GPU timing from CPU submission time.
+
+### 2026-12-29 — Startup resolution
+
+After committing the performance baseline, verified that both 480p and
+720p windows receive a 720p guest front buffer during startup. Next:
+check scene render targets during the arena sequence before changing scaling.

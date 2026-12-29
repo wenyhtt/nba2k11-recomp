@@ -41,3 +41,11 @@ and exact numbered cache filename patterns. Only a VFS `kNotFound` leaf
 is treated as already deleted. Other requests use the original function.
 No manual source recovery or generated code edits. Revalidate these
 addresses and the argument layout before accepting any other XEX.
+
+## Guest output versus window size (2026-12-29)
+
+Two 10-second Release launches with GPU debug logging reported 1280×720
+for the swap packet, source, unscaled source and active guest output on
+all 353 `--480p` and 414 `--720p` logged presents. Vulkan swapchains were
+854×480 and 1280×720 respectively. This identifies the startup front buffer;
+individual scene render targets and live match dimensions remain unknown.

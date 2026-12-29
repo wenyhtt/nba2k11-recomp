@@ -63,6 +63,10 @@ no rebuild is required.
 `./scripts/play-keyboard.sh --480p --fps --hid.mnk_mode=false` was smoke
 tested in Release with automation off. Frame samples go to stderr.
 
+To compare startup front buffers, run `./scripts/play-keyboard.sh --480p
+--log.categories.gpu=debug --app.user_root="$PWD/build/sizing-user"` and
+repeat with `--720p`. Compare `XELOG_GPU PRESENT` with `VulkanPresenter: Created`.
+
 The [keyboard presets](../README.md#scaled-resolution) request 1× output.
 For a direct controller launch, prefix the launch command with
 `REX_MAC_RETINA=0` to do the same. Look for `VulkanPresenter: Created`
