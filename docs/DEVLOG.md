@@ -193,3 +193,9 @@ No game launch or renderer changes. Next: time the 720p rendering passes.
 Prioritized live profiling, internal scaling and MSAA comparisons before
 the 30 FPS checkpoint and optional Metal interpolation research. No new
 measurements. Next: establish matched 720p baselines on both renderers.
+
+### 2026-12-30 — Project license
+
+Added the BSD 3-Clause license for original project work and linked it from
+the README alongside the separate ReXGlue notice. No blockers. Next: resume
+the planned 720p benchmarks.

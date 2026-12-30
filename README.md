@@ -9,7 +9,8 @@ and the [roadmap](ROADMAP.md). Supply your own matching game files locally.
 Keep `private/`, `generated/`, SDK binaries and build products out of commits.
 
 This unofficial project contains no NBA 2K11 executable, game assets or
-generated game code. The SDK patch and ReXGlue template portions are
+generated game code. Original project work is licensed under the
+[BSD 3-Clause License](LICENSE). The SDK patch and ReXGlue template portions are
 covered by the [ReXGlue license](patches/ReXGlue-LICENSE.txt).
 
 ## Play
